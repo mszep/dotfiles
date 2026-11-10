@@ -152,7 +152,8 @@ install_fish() {
     fi
 
     # Symlink so the repo is the single source of truth across machines
-    # (machine-local overrides like fish/conf.d/local.fish stay untracked)
+    # (machine-local state like fish/fish_variables and overrides in
+    # fish/conf.d/local.fish stay untracked — see .gitignore)
     ln -s "$fish_source" "$fish_target"
     print_success "Fish configuration symlinked: $fish_target -> $fish_source"
 
@@ -263,7 +264,11 @@ install_ghostty() {
     if command -v ghostty >/dev/null 2>&1; then
         print_success "Ghostty configuration installed"
     else
-        print_warning "Ghostty not found - config linked but ghostty not available (brew install --cask ghostty)"
+        if [ "$(detect_os)" = "macos" ]; then
+            print_warning "Ghostty not found - config linked but ghostty not available (brew install --cask ghostty)"
+        else
+            print_warning "Ghostty not found - config linked but ghostty not available (install from your distro, e.g. apt)"
+        fi
     fi
 }
 
@@ -349,7 +354,7 @@ main() {
     echo "  2. Start nvim to trigger plugin installation"
     echo "  3. Start tmux to trigger TPM plugin installation"
     echo "  4. In tmux, press prefix f (or <C-f> in nvim) to switch project sessions"
-    echo "  5. Reload Ghostty config with Cmd+Shift+, (or restart Ghostty)"
+    echo "  5. Reload Ghostty config with Cmd+Shift+, on macOS / Super+Shift+, on Linux (or restart Ghostty)"
     echo
     echo "Installed configs:"
     echo "  - ~/.config/nvim"

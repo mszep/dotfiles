@@ -1,6 +1,13 @@
+# Machine-local nvim state (plugin lockfile, tooling-generated installs)
 nvim/lazy-lock.json
+nvim/node_modules/
 *.backup.*
 *.backup
+
+# Machine-local fish state: universal vars hold per-machine absolute paths
+# (fish_user_paths), fish version markers, and theme prefs — syncing them
+# via the whole-dir symlink makes macOS and Linux overwrite each other
+fish/fish_variables
 
 # Local-only fish config (this machine)
 fish/conf.d/local.fish
